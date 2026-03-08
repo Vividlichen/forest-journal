@@ -1,97 +1,70 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>森語圖記</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/addons/p5.sound.min.js"></script>
 </head>
-
 <body>
+  <div class="site-shell">
 
-  <div class="page">
-
-    <!-- 標題 -->
-    <header class="header">
-      <h1>森語圖記</h1>
-      <p class="subtitle">今天，森林想對你說什麼？</p>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Forest Journal</p>
+        <h1>森語圖記</h1>
+        <p class="subtitle">今天，森林想對你說什麼？</p>
+      </div>
     </header>
 
+    <main class="main-layout">
 
-    <!-- 主版面 -->
-    <main class="layout">
-
-      <!-- 左側：森林畫布 -->
-      <section class="forest-area">
+      <section class="canvas-panel">
+       
         <div id="canvas-container"></div>
       </section>
 
+      <aside class="control-panel">
+        <section class="panel-block">
 
-      <!-- 右側：控制面板 -->
-      <aside class="controls-panel">
+         <div class="panel-title">切換時間</div>
+             <div class="mood-grid">
+                 <button type="button" class="mood-btn wide" onclick="toggleDayNight()">日 / 夜</button>
+             </div>
 
-        <!-- 森林控制 -->
-        <div class="panel-section">
+          <div class="panel-title">今天感覺如何</div>
 
-          <div class="panel-label">
-            森林控制
+          <div class="mood-grid">
+            <button type="button" class="mood-btn" onclick="setMood('calm')">平靜</button>
+            <button type="button" class="mood-btn" onclick="setMood('sad')">難過</button>
+            <button type="button" class="mood-btn" onclick="setMood('angry')">焦躁</button>
+            <button type="button" class="mood-btn" onclick="setMood('hope')">希望</button>
+           
           </div>
+        </section>
 
-          <div class="moodButtons">
-            <button onclick="setMood('calm')">平靜</button>
-            <button onclick="setMood('sad')">難過</button>
-            <button onclick="setMood('angry')">焦躁</button>
-            <button onclick="setMood('hope')">希望</button>
-            <button onclick="toggleDayNight()">日 / 夜</button>
-          </div>
+        <section class="panel-block">
+          <div class="panel-title">說說話</div>
+          <button id="messageBtn" type="button" class="primary-btn">點我聽森林說話</button>
+        </section>
 
-        </div>
-
-
-        <!-- 互動 -->
-        <div class="panel-section">
-
-          <div class="panel-label">
-            互動
-          </div>
-
-          <button id="messageBtn" class="primary-btn">
-            點我聽森林說話
-          </button>
-
-        </div>
-
-
-        <!-- 森林語句 -->
-        <div class="panel-section">
-
-          <div class="panel-label">
-            森林語句
-          </div>
-
-          <div id="messageBox">
-            請先點一下小鳥，或按按鈕。
-          </div>
-
-        </div>
-
+        <section class="panel-block">
+         
+          <div id="messageBox" class="message-box">請先點一下小鳥，或按按鈕。</div>
+        </section>
       </aside>
 
     </main>
 
   </div>
 
-
-  <!-- JS -->
   <script src="js/forest.js"></script>
   <script src="js/bird.js"></script>
   <script src="js/rain.js"></script>
   <script src="js/main.js"></script>
-
 </body>
-
 </html>

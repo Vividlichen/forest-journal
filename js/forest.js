@@ -2,159 +2,255 @@ function drawSky() {
   noStroke();
 
   if (timeOfDay === "night") {
-    for (let y = 0; y < 220; y++) {
-      let c = lerpColor(color(18, 28, 52), color(45, 65, 110), y / 220);
+    for (let y = 0; y < horizonY; y++) {
+      let c = lerpColor(
+        color(24, 36, 78),
+        color(70, 88, 138),
+        y / horizonY
+      );
       stroke(c);
       line(0, y, width, y);
     }
+
     noStroke();
+    drawStars();
     drawMoon();
   } else {
     let topColor;
     let bottomColor;
 
     if (mood === "calm") {
-      topColor = color(185, 210, 245);
-      bottomColor = color(225, 238, 255);
+      topColor = color(190, 210, 242);
+      bottomColor = color(230, 238, 250);
     } else if (mood === "sad") {
-      topColor = color(120, 145, 180);
-      bottomColor = color(180, 195, 215);
+      topColor = color(160, 176, 198);
+      bottomColor = color(214, 220, 228);
     } else if (mood === "angry") {
-      topColor = color(235, 145, 110);
-      bottomColor = color(255, 205, 170);
+      topColor = color(224, 170, 136);
+      bottomColor = color(236, 210, 190);
     } else if (mood === "hope") {
-      topColor = color(170, 220, 185);
-      bottomColor = color(225, 245, 220);
+      topColor = color(180, 214, 184);
+      bottomColor = color(226, 240, 218);
     }
 
-    for (let y = 0; y < 220; y++) {
-      let c = lerpColor(topColor, bottomColor, y / 220);
+    for (let y = 0; y < horizonY; y++) {
+      let c = lerpColor(topColor, bottomColor, y / horizonY);
       stroke(c);
       line(0, y, width, y);
     }
+
     noStroke();
+
+    // very soft air haze near horizon
+    fill(255, 255, 255, 18);
+    rect(0, horizonY - 70, width, 90);
   }
 }
 
-function drawGround() {
+function drawStars() {
   noStroke();
 
-  if (timeOfDay === "night") {
-    fill(88, 116, 84);
-  } else if (mood === "calm") {
-    fill(132, 170, 116);
-  } else if (mood === "sad") {
-    fill(110, 145, 108);
-  } else if (mood === "angry") {
-    fill(162, 132, 96);
-  } else if (mood === "hope") {
-    fill(142, 186, 122);
-  }
+  for (let s of stars) {
+    let alpha = map(
+      sin(frameCount * 0.03 + s.alphaOffset),
+      -1,
+      1,
+      80,
+      170
+    );
 
-  rect(0, 300, width, 220);
+    fill(250, 243, 176, alpha * 0.28);
+    ellipse(s.x, s.y, s.size * 2.4, s.size * 2.4);
+
+    fill(250, 244, 188, alpha);
+    ellipse(s.x, s.y, s.size, s.size);
+  }
+}
+
+function drawMoon() {
+  fill(246, 240, 206);
+  ellipse(610, 108, 52, 52);
+
+  fill(58, 74, 122);
+  ellipse(626, 100, 44, 44);
 }
 
 function drawMountains() {
   noStroke();
 
   if (timeOfDay === "night") {
-    fill(70, 90, 115, 90);
+    fill(126, 136, 146, 60);
   } else {
-    fill(120, 150, 140, 80);
+    fill(140, 150, 150, 30);
   }
 
-  ellipse(140, 330, 320, 120);
-  ellipse(380, 320, 420, 140);
-  ellipse(680, 335, 360, 110);
+  ellipse(250, 348, 360, 96);
+  ellipse(470, 332, 420, 120);
+  ellipse(735, 350, 340, 88);
 }
 
-function drawTrees() {
+function drawGroundBack() {
+  noStroke();
 
-  let baseY = height - 80;
-
-  let trees = [
-    {x:60,  h:140, s:1.0},
-    {x:140, h:120, s:0.9},
-    {x:230, h:160, s:1.1},
-    {x:320, h:110, s:0.8},
-    {x:400, h:150, s:1.05},
-    {x:480, h:130, s:0.95}
-  ];
-
-  for (let t of trees) {
-
-    let trunkH = t.h;
-    let scale = t.s;
-
-    // 樹幹
-    fill(120,90,60);
-    rect(
-      t.x,
-      baseY - trunkH,
-      22 * scale,
-      trunkH
-    );
-
-    // 樹冠
-    fill(92,136,86);
-
-    ellipse(
-      t.x + 11 * scale,
-      baseY - trunkH - 30,
-      70 * scale,
-      70 * scale
-    );
-
-    ellipse(
-      t.x - 15 * scale,
-      baseY - trunkH - 10,
-      60 * scale,
-      60 * scale
-    );
-
-    ellipse(
-      t.x + 35 * scale,
-      baseY - trunkH - 10,
-      60 * scale,
-      60 * scale
-    );
-  }
-}
-
-function drawTreeLayer(xs, scale, leafColor) {
-
-  for (let i = 0; i < xs.length; i++) {
-
-    let x = xs[i];
-    let s = scale;
-
-    // 樹幹
-    fill(110,80,55);
-    rect(x, 170, 20*s, 100*s, 4);
-
-    // 樹葉
-    fill(leafColor);
-
-    ellipse(x+10 + wind*0.3, 150, 70*s, 70*s);
-    ellipse(x-8 + wind*0.4, 165, 50*s, 50*s);
-    ellipse(x+25 + wind*0.4, 165, 50*s, 50*s);
-
+  if (timeOfDay === "night") {
+    fill(160, 146, 118);
+  } else if (mood === "angry") {
+    fill(182, 156, 118);
+  } else {
+    fill(176, 154, 118);
   }
 
+  beginShape();
+  vertex(0, 352);
+
+  for (let x = 0; x <= width; x += 20) {
+    let y = 352 + sin(x * 0.012) * 4;
+    vertex(x, y);
+  }
+
+  vertex(width, height);
+  vertex(0, height);
+  endShape(CLOSE);
 }
 
+function drawGroundFront() {
+  noStroke();
+
+  if (timeOfDay === "night") {
+    fill(144, 158, 121);
+  } else if (mood === "calm") {
+    fill(138, 153, 118);
+  } else if (mood === "sad") {
+    fill(132, 145, 120);
+  } else if (mood === "angry") {
+    fill(146, 137, 104);
+  } else if (mood === "hope") {
+    fill(140, 158, 114);
+  }
+
+  beginShape();
+  vertex(0, 405);
+
+  for (let x = 0; x <= width; x += 20) {
+    let y = 405 + cos(x * 0.01) * 3;
+    vertex(x, y);
+  }
+
+  vertex(width, height);
+  vertex(0, height);
+  endShape(CLOSE);
+}
 
 function drawForeground() {
   noStroke();
-  fill(108, 136, 98);
-  rect(0, 360, width, 160);
+
+  if (timeOfDay === "night") {
+    fill(124, 145, 108);
+  } else if (mood === "angry") {
+    fill(128, 138, 94);
+  } else {
+    fill(126, 146, 108);
+  }
+
+  beginShape();
+  vertex(0, 442);
+
+  for (let x = 0; x <= width; x += 20) {
+    let y = 442 + sin(x * 0.014) * 2.5;
+    vertex(x, y);
+  }
+
+  vertex(width, height);
+  vertex(0, height);
+  endShape(CLOSE);
 }
 
+function drawTreesBack() {
+  let trees = [
+    { x: 70, trunkH: 70, crown: 0.72 },
+    { x: 118, trunkH: 52, crown: 0.56 },
+    { x: 168, trunkH: 82, crown: 0.8 },
+    { x: 240, trunkH: 60, crown: 0.62 },
+    { x: 318, trunkH: 88, crown: 0.86 },
+    { x: 410, trunkH: 56, crown: 0.58 },
+    { x: 488, trunkH: 78, crown: 0.74 },
+    { x: 560, trunkH: 64, crown: 0.64 }
+  ];
 
-function drawMoon() {
-  fill(245, 240, 210);
-  ellipse(420, 65, 42, 42);
+  for (let t of trees) {
+    drawTree(t.x, 430, t.trunkH, t.crown, "back");
+  }
+}
 
-  fill(25, 35, 65);
-  ellipse(430, 60, 36, 36);
+function drawTreesMid() {
+  let trees = [
+    { x: 86, trunkH: 104, crown: 0.94 },
+    { x: 172, trunkH: 78, crown: 0.78 },
+    { x: 256, trunkH: 132, crown: 1.08 },
+    { x: 350, trunkH: 64, crown: 0.68 },
+    { x: 432, trunkH: 118, crown: 0.96 },
+    { x: 530, trunkH: 86, crown: 0.84 },
+    { x: 642, trunkH: 128, crown: 1.02 }
+  ];
+
+  for (let t of trees) {
+    drawTree(t.x, 438, t.trunkH, t.crown, "mid");
+  }
+}
+
+function drawTreesFront() {
+  let trees = [
+    { x: 110, trunkH: 158, crown: 1.16 },
+    { x: 330, trunkH: 172, crown: 1.24 },
+    { x: 560, trunkH: 164, crown: 1.18 },
+    { x: 735, trunkH: 150, crown: 1.1 }
+  ];
+
+  for (let t of trees) {
+    drawTree(t.x, 458, t.trunkH, t.crown, "front");
+  }
+}
+
+function drawTree(x, groundY, trunkH, crownScale, depth) {
+  let trunkW = 22 * crownScale;
+
+  noStroke();
+
+  // trunk
+  if (depth === "back") {
+    fill(132, 106, 77, 150);
+  } else if (depth === "mid") {
+    fill(126, 98, 68, 205);
+  } else {
+    fill(120, 91, 60);
+  }
+
+  rect(x, groundY - trunkH, trunkW, trunkH, 6);
+
+  // leaf tones by depth
+  let leafColor;
+
+  if (timeOfDay === "night") {
+    if (depth === "back") leafColor = color(126, 150, 118, 72);
+    else if (depth === "mid") leafColor = color(122, 147, 112, 122);
+    else leafColor = color(126, 149, 105);
+  } else {
+    if (depth === "back") leafColor = color(132, 160, 124, 80);
+    else if (depth === "mid") leafColor = color(128, 156, 116, 132);
+    else leafColor = color(130, 157, 106);
+  }
+
+  fill(leafColor);
+
+  let cx = x + trunkW * 0.5;
+  let cy = groundY - trunkH - 26 * crownScale;
+  let sway =
+    depth === "front"
+      ? wind * 0.9
+      : depth === "mid"
+      ? wind * 0.55
+      : wind * 0.25;
+
+ ellipse(cx + sway, cy, 70 * crownScale, 68 * crownScale);
+ ellipse(cx - 26 * crownScale + sway, cy + 18 * crownScale, 56 * crownScale, 54 * crownScale);
 }
