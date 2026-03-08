@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>森語圖記</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/addons/p5.sound.min.js"></script>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <!-- 標題 -->
+    <header class="header">
+      <h1>森語圖記</h1>
+      <p class="subtitle">今天，森林想對你說什麼？</p>
+    </header>
+
+
+    <!-- 主版面 -->
+    <main class="layout">
+
+      <!-- 左側：森林畫布 -->
+      <section class="forest-area">
+        <div id="canvas-container"></div>
+      </section>
+
+
+      <!-- 右側：控制面板 -->
+      <aside class="controls-panel">
+
+        <!-- 森林控制 -->
+        <div class="panel-section">
+
+          <div class="panel-label">
+            森林控制
+          </div>
+
+          <div class="moodButtons">
+            <button onclick="setMood('calm')">平靜</button>
+            <button onclick="setMood('sad')">難過</button>
+            <button onclick="setMood('angry')">焦躁</button>
+            <button onclick="setMood('hope')">希望</button>
+            <button onclick="toggleDayNight()">日 / 夜</button>
+          </div>
+
+        </div>
+
+
+        <!-- 互動 -->
+        <div class="panel-section">
+
+          <div class="panel-label">
+            互動
+          </div>
+
+          <button id="messageBtn" class="primary-btn">
+            點我聽森林說話
+          </button>
+
+        </div>
+
+
+        <!-- 森林語句 -->
+        <div class="panel-section">
+
+          <div class="panel-label">
+            森林語句
+          </div>
+
+          <div id="messageBox">
+            請先點一下小鳥，或按按鈕。
+          </div>
+
+        </div>
+
+      </aside>
+
+    </main>
+
+  </div>
+
+
+  <!-- JS -->
+  <script src="js/forest.js"></script>
+  <script src="js/bird.js"></script>
+  <script src="js/rain.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
